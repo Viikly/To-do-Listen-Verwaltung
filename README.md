@@ -31,7 +31,7 @@ The backend is split into:
 
 ## API-first Approach
 
-The API contract is documented in `backend/openapi.yaml`. The Flask routes implement the endpoints described there, and the Vue frontend calls the REST API instead of storing the main data locally.
+The API contract is documented in [`backend/openapi.yaml`](backend/openapi.yaml). The Flask routes implement the endpoints described there, and the Vue frontend calls the REST API instead of storing the main data locally.
 
 When the backend is running, the OpenAPI file is also available at:
 
@@ -45,9 +45,9 @@ Additional project documentation:
 
 | Document | Purpose |
 |---|---|
-| `docs/project-concept.md` | User stories, acceptance criteria, and API concept |
-| `docs/presentation-outline.md` | Suggested structure for the final presentation PDF |
-| `docs/live-demo-guide.md` | Step-by-step Live-Demo flow and fallback plan |
+| [project-concept.md](docs/project-concept.md) | User stories, acceptance criteria, and API concept |
+| [presentation-outline.md](docs/presentation-outline.md) | Suggested structure for the final presentation PDF |
+| [live-demo-guide.md](docs/live-demo-guide.md) | Step-by-step Live-Demo flow and fallback plan |
 
 ## Project Structure
 
@@ -160,7 +160,7 @@ The test suite covers:
 
 ## Frontend Setup
 
-Install dependencies and start the Vue development server:
+Keep the Flask backend running on port `5000` and open a second terminal at the repository root. Install dependencies and start the Vue development server:
 
 ```bash
 cd frontend
@@ -173,6 +173,8 @@ The frontend usually runs at:
 ```text
 http://127.0.0.1:5173
 ```
+
+Vite forwards `/api` requests to `http://127.0.0.1:5000`. To check the connection, open [http://127.0.0.1:5173/api/health](http://127.0.0.1:5173/api/health) in your browser. You should see `{"status":"ok"}`. If the check fails, make sure Flask is running before retrying. Use the port printed by Vite if `5173` is already taken.
 
 The Vue app uses these routes:
 
