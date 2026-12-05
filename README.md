@@ -210,14 +210,15 @@ In this setup:
 - nginx forwards `/api/` requests to the Flask backend over plain HTTP inside the Docker network.
 - Flask still runs as an HTTP service and does not handle HTTPS directly.
 
-Generate the local self-signed certificate:
+From the repository root, generate a local self-signed certificate with `localhost` as its Subject Alternative Name (SAN). Use OpenSSL with `-addext` support (OpenSSL 1.1.1 or later).
 
 ```powershell
 $env:OPENSSL_CONF='NUL'
 openssl req -x509 -nodes -days 365 -newkey rsa:2048 `
   -keyout nginx/certs/localhost.key `
   -out nginx/certs/localhost.crt `
-  -subj "/C=DE/ST=NRW/L=Bielefeld/O=WebTech/OU=Development/CN=localhost"
+  -subj "/C=DE/ST=NRW/L=Bielefeld/O=WebTech/OU=Development/CN=localhost" `
+  -addext "subjectAltName=DNS:localhost"
 ```
 
 macOS/Linux:
@@ -226,7 +227,8 @@ macOS/Linux:
 openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
   -keyout nginx/certs/localhost.key \
   -out nginx/certs/localhost.crt \
-  -subj "/C=DE/ST=NRW/L=Bielefeld/O=WebTech/OU=Development/CN=localhost"
+  -subj "/C=DE/ST=NRW/L=Bielefeld/O=WebTech/OU=Development/CN=localhost" \
+  -addext "subjectAltName=DNS:localhost"
 ```
 
 The generated certificate and key are ignored by Git:
@@ -248,7 +250,7 @@ Open the app:
 https://localhost/
 ```
 
-The browser will show a warning because the certificate is self-signed. This is expected for local development.
+The SAN makes the certificate match `localhost`, but it is still self-signed and not trusted by the browser. A trust warning is expected for this local development setup.
 
 Check the HTTP to HTTPS redirect:
 
