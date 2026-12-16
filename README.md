@@ -300,13 +300,12 @@ Optional filters for `GET /api/todos`:
 
 ## Database
 
-SQLite is used for simple persistence. The backend creates the `todos` table automatically when the app starts. The generated local database file is:
+The Flask backend creates the SQLite `todos` table when it starts. The database location depends on how you run the app:
 
-```text
-backend/todos.db
-```
+- **Local Flask:** `backend/todos.db` by default (ignored by Git). Set `TODO_DATABASE_PATH` to use a different file.
+- **Docker Compose:** `/data/todos.db` inside the `backend` container, stored in the `backend_data` named volume. It is separate from the local Flask database.
 
-This file is ignored by Git because it is local runtime data.
+From the same Compose project, `docker compose down` stops and removes the containers but keeps the database volume. Do not add `--volumes` if you want to keep your todos: [that option removes the named volume](https://docs.docker.com/reference/cli/docker/compose/down/).
 
 ## Example Request
 
