@@ -31,14 +31,15 @@ git status --short --branch
 
 Make sure Docker Desktop is running.
 
-Generate the local certificate if it does not exist:
+Generate the local certificate if it does not exist (OpenSSL 1.1.1 or later). The SAN must include `localhost`; the certificate remains self-signed.
 
 ```powershell
 $env:OPENSSL_CONF='NUL'
 openssl req -x509 -nodes -days 365 -newkey rsa:2048 `
   -keyout nginx/certs/localhost.key `
   -out nginx/certs/localhost.crt `
-  -subj "/C=DE/ST=NRW/L=Bielefeld/O=WebTech/OU=Development/CN=localhost"
+  -subj "/C=DE/ST=NRW/L=Bielefeld/O=WebTech/OU=Development/CN=localhost" `
+  -addext "subjectAltName=DNS:localhost"
 ```
 
 Start the application:
@@ -252,20 +253,21 @@ Run:
 curl -k https://localhost/api/todos
 ```
 
-Optionally create a todo through the API:
+Optionally create a todo through the API (Bash, macOS/Linux):
 
 ```bash
-curl -k -X POST https://localhost/api/todos ^
-  -H "Content-Type: application/json" ^
-  -d "{\"title\":\"Created through curl\",\"status\":\"todo\",\"priority\":\"medium\"}"
+curl -k -X POST https://localhost/api/todos \
+  -H "Content-Type: application/json" \
+  -d '{"title":"Created through curl","status":"todo","priority":"medium"}'
 ```
 
-PowerShell alternative:
+PowerShell alternative (pass JSON via standard input to avoid native argument quoting problems):
 
 ```powershell
-curl.exe -k -X POST https://localhost/api/todos `
+$body = @{ title = 'Created through curl'; status = 'todo'; priority = 'medium' } | ConvertTo-Json -Compress
+$body | curl.exe -k -X POST https://localhost/api/todos `
   -H "Content-Type: application/json" `
-  -d "{\"title\":\"Created through curl\",\"status\":\"todo\",\"priority\":\"medium\"}"
+  --data-binary '@-'
 ```
 
 Explain:
