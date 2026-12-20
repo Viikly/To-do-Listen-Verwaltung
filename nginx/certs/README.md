@@ -1,12 +1,5 @@
 # Local HTTPS certificates
 
-Generate a local self-signed certificate before running Docker Compose:
-
-```bash
-openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
-  -keyout nginx/certs/localhost.key \
-  -out nginx/certs/localhost.crt \
-  -subj "/C=DE/ST=NRW/L=Bielefeld/O=WebTech/OU=Development/CN=localhost"
-```
+Before running Docker Compose, follow the [HTTPS setup in the project README](../../README.md#reverse-proxy-and-https-setup). Run the command for your shell from the repository root. It creates a self-signed certificate with `localhost` in the Subject Alternative Name (SAN); a browser trust warning is still expected for this local setup.
 
 The generated `localhost.key` and `localhost.crt` files are ignored by Git.
