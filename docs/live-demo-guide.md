@@ -56,6 +56,8 @@ docker compose up --build -d
 
 ## Technical Validation Before Presenting
 
+On Windows PowerShell, use `curl.exe` instead of `curl` in the checks below. [Windows PowerShell 5.1 aliases `curl` to a different command](https://learn.microsoft.com/en-us/windows/curl/), which does not accept curl's `-I` and `-k` options. Keep `-k` limited to this local self-signed HTTPS demo.
+
 Check running containers:
 
 ```bash
@@ -329,24 +331,16 @@ Use `-v` only when demo data should be deleted.
 
 If Docker has a problem:
 
-1. Start backend locally:
+1. Start the backend locally, following the [Backend Setup](../README.md#backend-setup) instructions to create and activate a virtual environment and install dependencies first. The backend must listen on port 5000.
 
-```bash
-cd backend
-python app.py
-```
-
-2. Start frontend locally in another terminal:
+2. Open a second terminal at the repository root, install the locked frontend dependencies, and start Vite:
 
 ```bash
 cd frontend
+npm ci
 npm run dev
 ```
 
-3. Open:
-
-```text
-http://127.0.0.1:5173
-```
+3. Open `http://127.0.0.1:5173/api/health` (or use the port printed by Vite). Expect `{"status":"ok"}` before opening the app on the same Vite port.
 
 This fallback does not demonstrate nginx HTTPS, but it still demonstrates the core frontend, backend, API, SQLite, and tests.
