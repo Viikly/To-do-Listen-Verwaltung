@@ -11,6 +11,10 @@ tags:
   - name: Todos
 paths:
   /:
+    description: The welcome endpoint is available only when Flask is accessed directly. The nginx HTTPS root serves the Vue frontend instead.
+    servers:
+      - url: http://localhost:5000
+        description: Local Flask backend
     get:
       tags:
         - Health
