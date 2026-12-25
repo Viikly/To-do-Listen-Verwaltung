@@ -160,11 +160,11 @@ The test suite covers:
 
 ## Frontend Setup
 
-Keep the Flask backend running on port `5000` and open a second terminal at the repository root. Install dependencies and start the Vue development server:
+Keep the Flask backend running on port `5000` and open a second terminal at the repository root. Install the dependencies from the committed lockfile and start the Vue development server:
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
@@ -252,6 +252,8 @@ https://localhost/
 
 The SAN makes the certificate match `localhost`, but it is still self-signed and not trusted by the browser. A trust warning is expected for this local development setup.
 
+For the following curl checks on Windows PowerShell, use `curl.exe` instead of `curl` (Windows PowerShell 5.1 aliases `curl` to `Invoke-WebRequest`).
+
 Check the HTTP to HTTPS redirect:
 
 ```bash
@@ -265,14 +267,14 @@ curl -k https://localhost/api/todos
 curl -k https://localhost/api/todos/stats
 ```
 
-The `-k` option is needed because the certificate is self-signed.
+The `-k` option skips certificate verification for this local self-signed demo only; do not use it for production HTTPS.
 
 ## API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
 | `GET` | `/api/health` | Health check |
-| `GET` | `/` | API welcome message |
+| `GET` | `/` | API welcome message (direct Flask server on port 5000 only) |
 | `GET` | `/api/openapi.yaml` | OpenAPI document |
 | `GET` | `/api/todos` | Read all todos |
 | `GET` | `/api/todos/stats` | Read simple todo statistics |
@@ -309,8 +311,17 @@ From the same Compose project, `docker compose down` stops and removes the conta
 
 ## Example Request
 
+Against the direct Flask server (Bash, macOS/Linux):
+
 ```bash
 curl -X POST http://localhost:5000/api/todos \
   -H "Content-Type: application/json" \
   -d "{\"title\":\"Check OpenAPI\",\"priority\":\"high\",\"status\":\"in_progress\",\"dueDate\":\"2026-05-20\"}"
+```
+
+Windows PowerShell alternative:
+
+```powershell
+$body = @{ title = 'Check OpenAPI'; priority = 'high'; status = 'in_progress'; dueDate = '2026-05-20' } | ConvertTo-Json -Compress
+Invoke-RestMethod -UseBasicParsing -Method Post -Uri 'http://localhost:5000/api/todos' -ContentType 'application/json' -Body $body
 ```
