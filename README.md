@@ -117,6 +117,8 @@ The backend runs at:
 http://localhost:5000
 ```
 
+**Local development only:** `python app.py` enables Flask's development debugger and listens on all interfaces. For a demo on this computer only, you can instead run `python -m flask --app app run --host 127.0.0.1 --port 5000` from `backend/` without enabling debug mode. Do not expose the [Flask development server](https://flask.palletsprojects.com/en/stable/debugging/) to the internet.
+
 The root route also returns a short JSON message for presentation:
 
 ```text
@@ -249,6 +251,8 @@ Open the app:
 ```text
 https://localhost/
 ```
+
+The supplied Compose configuration publishes nginx's ports on the host's network interfaces by default. Keep this classroom demo on a trusted network; HTTPS alone does not make it production-ready. If you only need local access, use an up-to-date Docker Engine and change the nginx port mappings to `127.0.0.1:80:80` and `127.0.0.1:443:443` in `docker-compose.yml` (see [Docker port publishing](https://docs.docker.com/engine/network/port-publishing/)).
 
 The SAN makes the certificate match `localhost`, but it is still self-signed and not trusted by the browser. A trust warning is expected for this local development setup.
 
