@@ -280,13 +280,15 @@ The `-k` option skips certificate verification for this local self-signed demo o
 | `GET` | `/api/health` | Health check |
 | `GET` | `/` | API welcome message (direct Flask server on port 5000 only) |
 | `GET` | `/api/openapi.yaml` | OpenAPI document |
-| `GET` | `/api/todos` | Read all todos |
+| `GET` | `/api/todos` | List non-archived todos by default; filter archived todos explicitly |
 | `GET` | `/api/todos/stats` | Read simple todo statistics |
 | `GET` | `/api/todos/{id}` | Read one todo |
 | `POST` | `/api/todos` | Create a todo |
 | `PUT` | `/api/todos/{id}` | Replace/update a todo |
 | `PATCH` | `/api/todos/{id}` | Partially update a todo |
 | `DELETE` | `/api/todos/{id}` | Delete a todo |
+
+By default, `GET /api/todos` uses `status=all` and `archived=false`. Here `status=all` means all statuses, not both archive states. Use `archived=true` to list only archived todos; `archived=all` is not supported. To retrieve both archive states, make one request for each. Filters can be combined, for example `/api/todos?status=done&archived=true` returns archived, completed todos.
 
 Optional filters for `GET /api/todos`:
 
