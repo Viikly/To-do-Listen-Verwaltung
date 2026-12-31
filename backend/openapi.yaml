@@ -182,7 +182,12 @@ paths:
     put:
       tags:
         - Todos
-      summary: Replace or update a whole todo
+      summary: Replace a todo
+      description: >-
+        Replaces the editable fields. Title is required; omitted description and dueDate
+        become null, archived defaults to false, and priority to medium. If neither
+        status nor completed is supplied, status defaults to todo and completed to false.
+        Use PATCH instead when changing only selected fields.
       requestBody:
         required: true
         content:
@@ -206,6 +211,10 @@ paths:
       tags:
         - Todos
       summary: Partially update a todo
+      description: >-
+        Updates only supplied fields and preserves other values. Send at least one
+        supported field. Set description or dueDate to null to clear that value.
+        The status and completed fields are linked; if both are supplied, status takes precedence.
       requestBody:
         required: true
         content:
